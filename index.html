@@ -593,6 +593,300 @@ table.g tfoot td{
 }
 table.g tfoot td:first-child{text-align:right;padding-right:10px;letter-spacing:.5px}
 
+/* ===== ĐÁNH GIÁ THEO TỪNG NHÀ MÁY ===== */
+.fac-sort{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fac-sort small{font-size:12px;color:var(--mute);font-weight:600;margin-right:2px}
+.fbtn{
+  border:1px solid #cbd5e1;
+  background:#fff;
+  color:#334155;
+  border-radius:8px;
+  padding:5px 11px;
+  font:600 12px var(--font);
+  cursor:pointer;
+  transition:all .15s;
+}
+.fbtn:hover{border-color:var(--red);color:var(--red)}
+.fbtn.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.fac-charts{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+  margin-bottom:12px;
+}
+.fac-sort-row{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  margin:2px 0 12px;
+}
+.fbox{
+  background:#fff;
+  border:1px solid #e2e8f0;
+  border-radius:14px;
+  padding:16px 18px;
+  box-shadow:0 2px 6px rgba(15,23,42,.04);
+}
+.fbox-h{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+.fbox-h h4{
+  margin:0;
+  font-size:13.5px;
+  font-weight:800;
+  color:var(--navy);
+  text-transform:uppercase;
+  letter-spacing:.25px;
+}
+.fbox-h span{font-size:11.5px;color:var(--mute);font-weight:500}
+
+/* 5 Biểu đồ tròn 3D tách miếng trải dài theo công đoạn */
+.p3d-card{
+  background:#fff;
+  border:1px solid #e2e8f0;
+  border-top:3px solid var(--mc,var(--navy));
+  border-radius:12px;
+  padding:12px 12px 13px;
+  box-shadow:0 2px 6px rgba(15,23,42,.04);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.p3d-hd{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px;
+  border-bottom:1px solid #f1f5f9;
+  padding-bottom:6px;
+}
+.p3d-hd h4{
+  margin:0;
+  font-size:12px;
+  font-weight:800;
+  color:var(--navy);
+  text-transform:uppercase;
+  letter-spacing:.2px;
+}
+.p3d-badge{
+  font-size:11px;
+  font-weight:800;
+  padding:2px 7px;
+  border-radius:99px;
+  background:#f1f5f9;
+  color:var(--navy);
+  white-space:nowrap;
+}
+.p3d-svg{
+  width:100%;
+  max-width:250px;
+  height:auto;
+  display:block;
+  margin:2px auto 0;
+  overflow:visible;
+}
+.p3d-slice{
+  cursor:pointer;
+  transition:transform .2s ease,filter .2s ease;
+}
+.p3d-slice:hover{
+  transform:translateY(-3px);
+  filter:brightness(1.06);
+}
+.p3d-slice.rem{cursor:default}
+.p3d-slice.rem:hover{transform:none;filter:none}
+.p3d-lbl{
+  fill:#fff;
+  font-family:var(--font);
+  font-weight:800;
+  text-anchor:middle;
+  dominant-baseline:central;
+  pointer-events:none;
+  paint-order:stroke;
+  stroke:rgba(15,23,42,.38);
+  stroke-width:2.6px;
+  stroke-linejoin:round;
+}
+.p3d-lbl.dark{
+  fill:#334155;
+  stroke:rgba(255,255,255,.75);
+}
+.p3d-leg{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin-top:auto;
+}
+.p3d-li{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:3.5px 6px;
+  border-radius:7px;
+  background:#f8fafc;
+  border:1px solid #f1f5f9;
+  cursor:pointer;
+  transition:all .15s;
+}
+.p3d-li:hover{
+  background:#eff6ff;
+  border-color:#bfdbfe;
+}
+.p3d-li.rem{
+  background:#f1f5f9;
+  cursor:default;
+}
+.p3d-li.rem:hover{background:#f1f5f9;border-color:#f1f5f9}
+.p3d-sw{
+  width:9px;
+  height:9px;
+  border-radius:3px;
+  flex:none;
+}
+.p3d-lnm{
+  flex:1;
+  min-width:0;
+  font-size:11px;
+  font-weight:700;
+  color:#1e293b;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.p3d-li.rem .p3d-lnm{color:#64748b;font-weight:600}
+.p3d-lval{
+  font-size:11px;
+  font-weight:700;
+  color:var(--navy);
+  white-space:nowrap;
+}
+.p3d-lval small{
+  font-weight:600;
+  color:var(--mute);
+  margin-left:2px;
+}
+
+/* Biểu đồ tỷ trọng khối lượng & hiệu suất */
+.sh-list{display:flex;flex-direction:column;gap:12px}
+.sh-row{cursor:pointer;padding:4px 6px;border-radius:8px;transition:background .15s}
+.sh-row:hover{background:#f8fafc}
+.sh-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;margin-bottom:4px}
+.sh-top b{color:#1e293b}
+.sh-top span{font-size:11.5px;color:#475569;font-weight:600}
+.sh-bar{height:12px;background:#eef2f6;border-radius:99px;overflow:hidden;display:flex}
+.sh-seg{height:100%;transition:width .35s ease}
+.sh-sub{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:3px}
+
+/* Lưới 6 thẻ đánh giá nhà máy */
+.fc-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-bottom:18px;
+}
+.fc{
+  background:#fff;
+  border:1px solid #e2e8f0;
+  border-top:4px solid var(--navy);
+  border-radius:12px;
+  padding:14px 16px;
+  box-shadow:0 2px 6px rgba(15,23,42,.04);
+  cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.fc:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,23,42,.08);border-color:#cbd5e1}
+.fc.st-r{border-top-color:var(--red)}
+.fc.st-w{border-top-color:var(--cut)}
+.fc.st-ok{border-top-color:var(--ship)}
+.fc.st-run{border-top-color:var(--roll)}
+.fc.st-z{border-top-color:#94a3b8}
+.fc-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.fc-hd h5{margin:0;font-size:14.5px;font-weight:800;color:var(--navy);line-height:1.25}
+.fc-meta{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:6px;
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  border-radius:8px;
+  padding:7px 8px;
+  text-align:center;
+}
+.fc-meta div small{display:block;font-size:10px;color:var(--mute);font-weight:600;text-transform:uppercase}
+.fc-meta div b{display:block;font-size:13px;font-weight:800;color:#1e293b}
+.fc-steps{display:flex;flex-direction:column;gap:6px}
+.fc-st{display:flex;flex-direction:column;gap:2px}
+.fc-st-l{display:flex;justify-content:space-between;font-size:11.5px;color:#334155}
+.fc-st-l b{font-weight:700}
+.fc-st .bar{height:6px;margin-top:0}
+.fc-ft{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px;
+  padding-top:8px;
+  border-top:1px dashed #e2e8f0;
+  font-size:11.5px;
+  color:var(--mute);
+  margin-top:auto;
+}
+.fc-ft b{color:#334155}
+.fc-act{color:var(--roll);font-weight:700;font-size:11px;white-space:nowrap}
+
+/* Bảng tổng hợp theo nhà máy */
+table.fg{width:100%;border-collapse:collapse;font-size:12.5px;min-width:920px}
+table.fg th,table.fg td{border:1px solid #cbd5e1;padding:8px 7px;vertical-align:middle}
+table.fg thead th{
+  background:#12304f;
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.25px;
+  text-align:center;
+  white-space:nowrap;
+}
+table.fg tbody tr{cursor:pointer;transition:background .12s}
+table.fg tbody tr:nth-child(even){background:#f8fafc}
+table.fg tbody tr:hover{background:#eff6ff}
+table.fg td.c{text-align:center}
+table.fg td.fnm{font-weight:800;color:var(--navy);white-space:nowrap}
+table.fg .bar{height:5px;margin-top:3px;min-width:44px}
+table.fg tfoot td{
+  background:#1f2937;
+  color:#fff;
+  font-weight:700;
+  text-align:center;
+  border-color:#1f2937;
+  padding:8px 7px;
+}
+table.fg tfoot td:first-child{text-align:right;padding-right:10px}
+.bd.info{background:#dbeafe;color:#1e40af}
+.bd.z{background:#f1f5f9;color:#64748b}
+
+@media(max-width:1280px){
+  .fac-charts{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:960px){
+  .fac-charts{grid-template-columns:repeat(2,1fr)}
+  .fc-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .fac-charts{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .fc-grid{grid-template-columns:1fr}
+}
+
 /* ===== MÔ HÌNH 4D ===== */
 .cm{
   --bd:#cbd5e1;
@@ -700,7 +994,6 @@ table.g tfoot td:first-child{text-align:right;padding-right:10px;letter-spacing:
 .totop.show{opacity:1;visibility:visible;transform:none}
 .totop:hover{background:linear-gradient(135deg,#1C2C5B,#2E86C8);transform:translateY(-3px)}
 .totop:focus-visible{outline:3px solid #1C2C5B;outline-offset:3px}
-.pf{display:none}
 
 /* ===== RESPONSIVE ===== */
 @media(max-width:1100px){
@@ -720,55 +1013,130 @@ table.g tfoot td:first-child{text-align:right;padding-right:10px;letter-spacing:
   .tcnt{margin-left:0}
 }
 
-/* ===== IN / XUẤT PDF: KHỔ A4 NGANG, ẨN MÔ HÌNH 4D, GIỮ FORM EXCEL ===== */
-@page{size:A4 landscape;margin:0}
+/* ===== IN / XUẤT PDF: KHỔ A4 DỌC (PORTRAIT), 2 TRANG CÂN ĐỐI, ẨN MÔ HÌNH 4D ===== */
+@page{
+  size:A4 portrait;
+  margin:7mm 7mm 10mm 7mm;
+  @top-left{content:""}
+  @top-center{content:""}
+  @top-right{content:""}
+  @bottom-left{
+    content:"Nguyễn Anh Minh";
+    font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;
+    font-size:9px;
+    font-weight:600;
+    color:#64748b;
+    vertical-align:middle;
+  }
+  @bottom-center{content:""}
+  @bottom-right{
+    content:"Trang " counter(page) " / " counter(pages);
+    font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;
+    font-size:9px;
+    font-weight:600;
+    color:#64748b;
+    vertical-align:middle;
+  }
+}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html{scroll-behavior:auto}
-  body{background:#fff;font-size:12px;padding:6mm 8mm 11mm}
-  .bar2,.tools,.btn,.hb,.jump,.ft,.totop,.sh-4d,#cmroot,.cm,.cm-b,.cm-note,.cm-fr{display:none!important}
-  .pf{display:block!important;position:fixed;left:8mm;bottom:5mm;font:600 10.5px var(--font);color:#6b7280;letter-spacing:.2px}
-  main{max-width:none;margin:0;padding:6px 0 0}
-  .hero{box-shadow:none;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;grid-template-columns:1.2fr 1fr;break-inside:avoid}
-  .hero-media{min-height:105px;max-height:120px}
-  .hero-badge{font-size:9px;padding:2px 8px;left:8px;bottom:8px}
-  .hero-info{padding:10px 16px;gap:5px}
-  .hero-info h2{font-size:14px}
-  .hero-info p{font-size:10.5px;line-height:1.4}
-  .co{padding:4px 10px;gap:14px;border-bottom-width:3px}
-  .co img{height:38px}
-  .co h1{font-size:16px;margin-bottom:2px}
-  .ci{font-size:10.5px;gap:2px 12px}
-  .rt{display:block!important;padding-left:14px}
-  .rt b{font-size:13px}
-  .rt span,.rt-tag{font-size:10px}
-  .big{box-shadow:none;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:0}
-  .bh{padding:7px 14px}
+  body{background:#fff;font-size:10.5px;line-height:1.35;padding:0}
+  .bar2,.tools,.btn,.hb,.jump,.ft,.totop,.sh-4d,#cmroot,.cm,.cm-b,.cm-note,.cm-fr,.fac-sort-row,.fac-sort,.fc-act{display:none!important}
+  main{max-width:none;margin:0;padding:4px 0 0}
+
+  /* Header & Banner gọn trên Trang 1 */
+  .co{padding:4px 8px 6px;gap:10px;border-bottom-width:2.5px}
+  .co img{height:34px}
+  .co h1{font-size:13.5px;margin-bottom:2px}
+  .ci{font-size:8.5px;gap:2px 8px}
+  .ci svg{width:11px;height:11px}
+  .rt{display:block!important;padding-left:10px}
+  .rt-tag{font-size:8px;padding:1px 7px;margin-bottom:2px}
+  .rt b{font-size:11px}
+  .rt span{font-size:8.5px}
+
+  .hero{box-shadow:none;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:7px;grid-template-columns:1.15fr 1fr;break-inside:avoid}
+  .hero-media{min-height:84px;max-height:94px}
+  .hero-badge{font-size:8px;padding:2px 7px;left:6px;bottom:6px}
+  .hero-info{padding:8px 12px;gap:4px}
+  .hero-info h2{font-size:12.5px}
+  .hero-info p{font-size:9px;line-height:1.38}
+
+  .big{box-shadow:none;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:0;overflow:visible}
+  .bh{padding:6px 12px;border-radius:7px 7px 0 0}
   .bh-kicker{display:none}
-  .bh h2{font-size:14.5px}
-  .bh p{font-size:10.5px;margin-top:1px}
-  .bb{padding:8px 10px 10px;background:#fff}
-  .sh{margin:8px 0 5px;font-size:11.5px;padding-bottom:4px;break-after:avoid}
-  .pipe{grid-template-columns:1fr repeat(4,1.2fr)!important;gap:8px;break-inside:avoid}
-  .pipe>div{padding:6px 10px;border-radius:8px;box-shadow:none}
-  .pipe b{font-size:17px;margin:2px 0 0}
-  .pipe em,.pipe small{font-size:10.5px}
-  .al{grid-template-columns:repeat(3,1fr);gap:6px}
-  .a{break-inside:avoid;padding:5px 10px}
-  .a b{font-size:11px}
-  .a span{font-size:10px}
-  .tw{overflow:visible!important;border-radius:6px;box-shadow:none}
+  .bh h2{font-size:13px}
+  .bh p{font-size:9px;margin-top:1px}
+  .bb{padding:8px 9px 10px;background:#fff}
+
+  .sh{margin:9px 0 5px;font-size:10.5px;padding-bottom:3px;break-after:avoid}
+  .sh:before{height:13px;width:3px}
+  .sh small{font-size:8.5px}
+
+  /* KPI & Cảnh báo Trang 1 */
+  .pipe{grid-template-columns:1fr repeat(4,1.15fr)!important;gap:6px;break-inside:avoid}
+  .pipe>div{padding:6px 8px;border-radius:7px;box-shadow:none;border-top-width:3px}
+  .pipe small{font-size:8px}
+  .pipe b{font-size:15px;margin:2px 0 1px}
+  .pipe em{font-size:8.5px}
+  .bar{height:5px;margin-top:5px;min-width:0}
+
+  .al{grid-template-columns:repeat(3,1fr);gap:6px;break-inside:avoid}
+  .a{break-inside:avoid;padding:5px 8px;border-left-width:3.5px;border-radius:6px}
+  .a b{font-size:9px;margin-bottom:1px}
+  .a span{font-size:8px}
+
+  /* Bảng chi tiết 15 cột vừa khít chiều ngang A4 dọc */
+  .tw{overflow:visible!important;border-radius:6px;box-shadow:none;border-color:#94a3b8}
   table,table.g{min-width:0!important;width:100%}
-  table.g{font-size:9.5px;table-layout:auto}
-  table.g th,table.g td{padding:2.5px 3.5px}
-  table.g th{font-size:8.5px}
-  table.g td.nm{min-width:0;font-size:10px;padding-left:5px}
-  table.g .v{font-size:11px}
-  .v small{font-size:9px}
-  table.g .bar{height:5px;min-width:0;margin-top:2px}
-  .dt{font-size:9.5px}
-  .bd{font-size:9px;padding:1px 6px}
-  .fac{font-size:8.5px;padding:1px 5px}
+  table.g{font-size:7.6px;table-layout:auto}
+  table.g th,table.g td{padding:3px 2.5px}
+  table.g th{font-size:6.8px;white-space:normal;line-height:1.15}
+  table.g td.nm{min-width:0;font-size:7.8px;padding-left:4px;line-height:1.2}
+  table.g .v{font-size:8.2px}
+  .v small{font-size:6.8px}
+  table.g .bar{height:3.5px;min-width:0;margin-top:2px}
+  .dt{font-size:7.2px}
+  .bd{font-size:6.8px;padding:1px 4px;white-space:normal;line-height:1.2}
+  .fac{font-size:6.8px;padding:1px 3.5px;white-space:normal;line-height:1.15}
+  table.g tfoot td{padding:4px 2.5px;font-size:8px}
+
+  /* Trang 2: Trọn vẹn khối Đánh giá theo từng nhà máy */
+  #blk-factory{break-before:page;page-break-before:always}
+  #blk-factory .sh{margin-top:0}
+  .fac-charts{grid-template-columns:repeat(5,1fr)!important;gap:5px;margin-bottom:10px;break-inside:avoid}
+  .p3d-card{padding:6px 5px;border-radius:7px;box-shadow:none;gap:4px}
+  .p3d-hd{padding-bottom:3px;gap:3px}
+  .p3d-hd h4{font-size:7.6px;letter-spacing:0}
+  .p3d-badge{font-size:7px;padding:1px 4px}
+  .p3d-svg{max-width:128px;margin-top:0}
+  .p3d-leg{gap:2.5px}
+  .p3d-li{padding:2px 3.5px;gap:3.5px;border-radius:4px}
+  .p3d-sw{width:6.5px;height:6.5px;border-radius:2px}
+  .p3d-lnm{font-size:6.8px}
+  .p3d-lval{font-size:6.8px}
+  .p3d-lval small{font-size:6px;margin-left:1px}
+
+  .fc-grid{grid-template-columns:repeat(3,1fr)!important;gap:8px;margin-bottom:10px;break-inside:avoid}
+  .fc{padding:7px 9px;border-radius:8px;box-shadow:none;gap:5px;break-inside:avoid;border-top-width:3px}
+  .fc-hd h5{font-size:10px}
+  .fc-meta{padding:4px 6px}
+  .fc-meta div small{font-size:7.2px}
+  .fc-meta div b{font-size:10px}
+  .fc-steps{gap:3.5px}
+  .fc-st-l{font-size:8px}
+  .fc-st .bar{height:4px}
+  .fc-ft{padding-top:4px;font-size:7.8px}
+
+  table.fg{min-width:0!important;width:100%;font-size:7.8px}
+  table.fg th,table.fg td{padding:3.5px 3px}
+  table.fg thead th{font-size:7px;white-space:normal;line-height:1.15}
+  table.fg td.fnm{font-size:8px}
+  table.fg .v{font-size:8.2px}
+  table.fg .bar{height:3.5px;min-width:0;margin-top:2px}
+  table.fg tfoot td{padding:4.5px 3px;font-size:8px}
+
   thead{display:table-header-group}
   tfoot{display:table-row-group}
   tr{break-inside:avoid}
@@ -804,6 +1172,7 @@ table.g tfoot td:first-child{text-align:right;padding-right:10px;letter-spacing:
     <button class="jb" type="button" data-go="blk-kpi">Tổng quan</button>
     <button class="jb" type="button" data-go="blk-alert">Cảnh báo</button>
     <button class="jb" type="button" data-go="blk-table">Chi tiết hạng mục</button>
+    <button class="jb" type="button" data-go="blk-factory">Đánh giá nhà máy</button>
     <button class="jb" type="button" data-go="blk-4d">Mô hình 4D</button>
   </nav>
 </div>
@@ -857,6 +1226,21 @@ table.g tfoot td:first-child{text-align:right;padding-right:10px;letter-spacing:
         <div class="tw"><table id="tb"></table></div>
       </div>
 
+      <div class="sec-blk" id="blk-factory">
+        <h3 class="sh">Đánh giá tiến độ theo từng nhà máy <small>Theo dõi năng lực thực hiện của 6 nhà máy: AH, LA, BC, SLP Nhơn Trạch, 751 Biên Hòa, QL Long Thành</small></h3>
+        <div class="fac-charts" id="facCharts"></div>
+        <div class="fac-sort-row">
+          <div class="fac-sort" id="facSort">
+            <small>Sắp xếp:</small>
+            <button class="fbtn on" type="button" data-fs="default">6 Nhà máy</button>
+            <button class="fbtn" type="button" data-fs="vol">Số lượng ↓</button>
+            <button class="fbtn" type="button" data-fs="prog">Tiến độ ↓</button>
+          </div>
+        </div>
+        <div class="fc-grid" id="facCards"></div>
+        <div class="tw"><table id="facTb" class="fg"></table></div>
+      </div>
+
       <div class="sec-blk" id="blk-4d">
         <h3 class="sh sh-4d">Mô hình 4D <small>Trực quan hóa tiến độ gia công &amp; lắp dựng trên mô hình 3D/4D</small></h3>
         <div id="cmroot"></div>
@@ -878,7 +1262,6 @@ table.g tfoot td:first-child{text-align:right;padding-right:10px;letter-spacing:
 </footer>
 
 <button id="totop" class="totop" type="button" aria-label="Lên đầu trang" title="Lên đầu trang"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
-<div class="pf">Nguyễn Anh Minh</div>
 
 <script type="application/json" id="data">{"title":"BẢNG THEO DÕI KẾ HOẠCH GIA CÔNG SẢN XUẤT : PHẦN LAN CAN - 03/12/2026","dataDate":"2026-12-03","rows":[{"stt":1,"name":"Cầu chính, ngoài","unit":"Modul","n":56,"cut":1,"roll":18,"paint":15,"ship":15,"s0":"2026-11-30","s1":"2026-12-11","eval":"Đang theo kế hoạch","i0":"2026-12-05","i1":"2026-12-17","factory":"751 Biên Hòa","note":""},{"stt":2,"name":"Cầu chính, trong","unit":"Trụ","n":102,"cut":1,"roll":102,"paint":102,"ship":102,"s0":"2026-11-28","s1":"2026-11-30","eval":"Đang theo kế hoạch","i0":"2026-12-05","i1":"2026-12-17","factory":"751 Biên Hòa","note":""},{"stt":3,"name":"Cầu chính, Zone Q1","unit":"Modul","n":48,"cut":1,"roll":8,"paint":1,"ship":0,"s0":"2026-12-15","s1":"2026-12-18","eval":"Đang theo kế hoạch","i0":"2026-12-18","i1":"2026-12-25","factory":"751 Biên Hòa","note":""},{"stt":4,"name":"Cầu chính, Zone Q2","unit":"Modul","n":24,"cut":1,"roll":0,"paint":0,"ship":0,"s0":"2026-12-15","s1":"2026-12-18","eval":"Đang theo kế hoạch","i0":"2026-12-18","i1":"2026-12-21","factory":"751 Biên Hòa","note":""},{"stt":5,"name":"Cầu dẫn T2.2 (XL02: LK Hàn)","unit":"Modul","n":42,"cut":0.7,"roll":0,"paint":0,"ship":0,"s0":"2026-12-15","s1":"2026-12-20","eval":"Đang theo kế hoạch","i0":"2026-12-22","i1":"2027-01-02","factory":"QL Long Thành","note":""},{"stt":6,"name":"Cầu dẫn T2.2 (XL02: bulong hóa + LK Hàn)","unit":"Modul","n":38,"cut":0.7,"roll":0,"paint":0,"ship":0,"s0":"2026-12-28","s1":"2026-12-30","eval":"Đang theo kế hoạch","i0":"2026-12-26","i1":"2027-01-06","factory":"AH","note":""},{"stt":7,"name":"Cầu dẫn T2.1 (XL02: LK Hàn)","unit":"Modul","n":51,"cut":0.7,"roll":0,"paint":0,"ship":0,"s0":"2026-12-15","s1":"2026-12-20","eval":"Đang theo kế hoạch","i0":"2027-01-03","i1":"2027-01-07","factory":"BC","note":""},{"stt":8,"name":"Cầu dẫn T2.1 (XL01 + XL02: LK Hàn)","unit":"Modul","n":59,"cut":0.7,"roll":0,"paint":0,"ship":0,"s0":"2026-12-28","s1":"2027-01-05","eval":"Đang theo kế hoạch","i0":"2027-01-07","i1":"2027-01-18","factory":"QL Long Thành","note":""},{"stt":9,"name":"Cầu dẫn T2.1(XL01: bulong hóa + LK Hàn)","unit":"Modul","n":52,"cut":0.7,"roll":0,"paint":0,"ship":0,"s0":"2026-12-20","s1":"2026-12-25","eval":"Đang theo kế hoạch","i0":"2027-01-08","i1":"2027-01-14","factory":"LA","note":""},{"stt":10,"name":"Quận 1","unit":"Modul","n":183,"cut":1,"roll":101,"paint":79,"ship":0,"s0":"2026-11-30","s1":"2026-12-15","eval":"Đang theo kế hoạch","i0":"2026-12-15","i1":"2027-01-14","factory":"SLP Nhơn Trạch","note":""}]}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -930,7 +1313,314 @@ function load(D){
 
   // Bảng chi tiết (đồng bộ form Excel mới có cột NHÀ MÁY)
   table();
+  // Đánh giá theo từng nhà máy
+  renderFactory();
 }
+
+const FACTORIES=["AH","LA","BC","SLP Nhơn Trạch","751 Biên Hòa","QL Long Thành"];
+const FAC_PALETTE=[
+  {top:"#2563eb",top2:"#3b82f6",side:"#1e3a8a"},
+  {top:"#0d9488",top2:"#14b8a6",side:"#115e59"},
+  {top:"#16a34a",top2:"#22c55e",side:"#166534"},
+  {top:"#f59e0b",top2:"#fbbf24",side:"#b45309"},
+  {top:"#7c3aed",top2:"#8b5cf6",side:"#5b21b6"},
+  {top:"#e11d48",top2:"#f43f5e",side:"#9f1239"},
+  {top:"#0284c7",top2:"#38bdf8",side:"#075985"},
+  {top:"#ea580c",top2:"#fb923c",side:"#9a3412"}
+];
+const FAC_COLOR_MAP={
+  "751 biên hòa":FAC_PALETTE[0],
+  "slp nhơn trạch":FAC_PALETTE[1],
+  "ql long thành":FAC_PALETTE[2],
+  "la":FAC_PALETTE[3],
+  "bc":FAC_PALETTE[4],
+  "ah":FAC_PALETTE[5]
+};
+let facSort="default";
+const normFac=s=>String(s||"").trim().replace(/\s+/g," ").toLowerCase();
+const getFacCol=(name,idx)=>FAC_COLOR_MAP[normFac(name)]||FAC_PALETTE[idx%FAC_PALETTE.length];
+const REM_COL={top:"#e2e8f0",top2:"#f1f5f9",side:"#cbd5e1"};
+
+function drawPie3DSvg(slicesData,uid){
+  const cx=150,cy=92,rx=114,ry=72,depth=20,ex=8,ey=5.5,PI=Math.PI;
+  const defs=slicesData.map((it,i)=>`<linearGradient id="pg_${uid}_${i}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${it.col.top2}"/><stop offset="100%" stop-color="${it.col.top}"/></linearGradient>`).join("");
+  const sum=slicesData.reduce((a,x)=>a+x.val,0);
+  if(!sum)return"";
+
+  let svgBody="";
+  if(slicesData.length===1){
+    const it=slicesData[0];
+    svgBody=`<ellipse cx="${cx}" cy="${cy+depth+6}" rx="${rx+5}" ry="${ry+3}" fill="rgba(15,23,42,.08)"/>
+      <g class="p3d-slice ${it.isRem?"rem":""}" ${it.isRem?"":`data-fac="${it.name}"`}>
+        <title>${it.name}: ${f(it.val)} (${f(it.pct)}%)</title>
+        <path d="M ${cx-rx} ${cy} A ${rx} ${ry} 0 0 0 ${cx+rx} ${cy} L ${cx+rx} ${cy+depth} A ${rx} ${ry} 0 0 1 ${cx-rx} ${cy+depth} Z" fill="${it.col.side}"/>
+        <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#pg_${uid}_0)" stroke="#fff" stroke-width="1"/>
+        <text x="${cx}" y="${cy}" class="p3d-lbl ${it.isRem?"dark":""}" font-size="16">${f(it.pct)}%</text>
+      </g>`;
+  }else{
+    let ang=-PI*0.62;
+    const slices=slicesData.map((it,i)=>{
+      const span=(it.val/sum)*PI*2;
+      const a0=ang,a1=ang+span,mid=(a0+a1)/2;
+      ang=a1;
+      return{...it,idx:i,a0,a1,mid};
+    });
+    const ordered=[...slices].sort((a,b)=>Math.sin(a.mid)-Math.sin(b.mid));
+    const shadow=`<ellipse cx="${cx}" cy="${cy+depth+8}" rx="${rx+9}" ry="${ry+6}" fill="rgba(15,23,42,.07)"/>`;
+    const paths=ordered.map(s=>{
+      const mult=s.isRem?0.35:1;
+      const ox=Math.cos(s.mid)*ex*mult,oy=Math.sin(s.mid)*ey*mult;
+      const sx=cx+ox,sy=cy+oy;
+      const x0=sx+rx*Math.cos(s.a0),y0=sy+ry*Math.sin(s.a0);
+      const x1=sx+rx*Math.cos(s.a1),y1=sy+ry*Math.sin(s.a1);
+      const large=(s.a1-s.a0)>PI?1:0;
+
+      let inner="";
+      if(Math.cos(s.a0)<0){
+        inner+=`<path d="M ${sx} ${sy} L ${x0} ${y0} L ${x0} ${y0+depth} L ${sx} ${sy+depth} Z" fill="${s.col.side}" fill-opacity=".86"/>`;
+      }
+      if(Math.cos(s.a1)>0){
+        inner+=`<path d="M ${sx} ${sy} L ${x1} ${y1} L ${x1} ${y1+depth} L ${sx} ${sy+depth} Z" fill="${s.col.side}" fill-opacity=".95"/>`;
+      }
+
+      let outer="";
+      for(let k=-1;k<=2;k++){
+        const fs=Math.max(s.a0,2*k*PI),fe=Math.min(s.a1,(2*k+1)*PI);
+        if(fe-fs>0.002){
+          const fx0=sx+rx*Math.cos(fs),fy0=sy+ry*Math.sin(fs);
+          const fx1=sx+rx*Math.cos(fe),fy1=sy+ry*Math.sin(fe);
+          const fl=(fe-fs)>PI?1:0;
+          outer+=`<path d="M ${fx0} ${fy0} A ${rx} ${ry} 0 ${fl} 1 ${fx1} ${fy1} L ${fx1} ${fy1+depth} A ${rx} ${ry} 0 ${fl} 0 ${fx0} ${fy0+depth} Z" fill="${s.col.side}"/>`;
+        }
+      }
+
+      const topPath=`<path d="M ${sx} ${sy} L ${x0} ${y0} A ${rx} ${ry} 0 ${large} 1 ${x1} ${y1} Z" fill="url(#pg_${uid}_${s.idx})" stroke="rgba(255,255,255,.65)" stroke-width=".9"/>`;
+      const lr=s.pct<8?0.74:0.60;
+      const lx=sx+rx*lr*Math.cos(s.mid),ly=sy+ry*lr*Math.sin(s.mid);
+      const fsSize=s.pct>=20?13.5:s.pct>=10?11.5:10;
+      const lbl=s.pct>=6?`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" class="p3d-lbl ${s.isRem?"dark":""}" font-size="${fsSize}">${f(s.pct)}%</text>`:"";
+
+      return`<g class="p3d-slice ${s.isRem?"rem":""}" ${s.isRem?"":`data-fac="${s.name}"`}>
+        <title>${s.name}: ${f(s.val)} (${f(s.pct)}%)</title>
+        ${inner}${outer}${topPath}${lbl}
+      </g>`;
+    }).join("");
+    svgBody=shadow+paths;
+  }
+
+  return`<svg class="p3d-svg" viewBox="0 0 300 206" role="img"><defs>${defs}</defs>${svgBody}</svg>`;
+}
+
+function buildAllPies3D(stats){
+  const METRICS=[
+    {id:"n",label:"Tổng số lượng",color:"var(--navy)",remLabel:"",fn:s=>s.n},
+    {id:"cutN",label:"Đã cắt",color:"var(--cut)",remLabel:"Chưa cắt",fn:s=>s.cutN},
+    {id:"rollN",label:"Ráp / hàn",color:"var(--roll)",remLabel:"Chưa ráp / hàn",fn:s=>s.rollN},
+    {id:"paintN",label:"Sơn / mạ",color:"var(--paint)",remLabel:"Chưa sơn / mạ",fn:s=>s.paintN},
+    {id:"shipN",label:"Xuất hàng",color:"var(--ship)",remLabel:"Chưa xuất",fn:s=>s.shipN}
+  ];
+  const base=tot||1;
+
+  return METRICS.map(m=>{
+    const facItems=stats.map((s,i)=>({
+      name:s.name,
+      val:m.fn(s),
+      pct:m.fn(s)/base*100,
+      col:getFacCol(s.name,i),
+      isRem:false
+    })).filter(x=>x.val>0).sort((a,b)=>b.val-a.val);
+
+    const doneSum=facItems.reduce((a,x)=>a+x.val,0);
+    const donePct=doneSum/base*100;
+    const remVal=Math.max(0,base-doneSum);
+
+    const chartSlices=[...facItems];
+    if(m.id!=="n"&&remVal>0.05){
+      chartSlices.push({
+        name:m.remLabel,
+        val:remVal,
+        pct:remVal/base*100,
+        col:REM_COL,
+        isRem:true
+      });
+    }
+
+    const svg=drawPie3DSvg(chartSlices,m.id);
+    const badge=m.id==="n"?`${f(tot)} đv`:`${f(donePct)}%`;
+    const legHtml=chartSlices.map(it=>`<div class="p3d-li ${it.isRem?"rem":""}" ${it.isRem?"":`data-fac="${it.name}" title="Bấm để lọc bảng chi tiết theo ${it.name}"`}>
+      <span class="p3d-sw" style="background:${it.col.top}"></span>
+      <span class="p3d-lnm">${it.name}</span>
+      <span class="p3d-lval">${f(it.pct)}%<small>(${f(it.val)})</small></span>
+    </div>`).join("");
+
+    return`<div class="p3d-card" style="--mc:${m.color}">
+      <div class="p3d-hd">
+        <h4>${m.label}</h4>
+        <span class="p3d-badge">${badge}</span>
+      </div>
+      ${svg}
+      <div class="p3d-leg">${legHtml}</div>
+    </div>`;
+  }).join("");
+}
+
+function focusFactory(name){
+  const fs=$("#facFlt");
+  if(fs){
+    const opts=[...fs.options].map(o=>o.value);
+    const hit=opts.find(o=>normFac(o)===normFac(name));
+    fs.value=hit||"";
+  }
+  flt="all";
+  document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x.dataset.f==="all"));
+  $("#q").value="";
+  table();
+  const blk=$("#blk-table");
+  if(blk)blk.scrollIntoView({behavior:"smooth",block:"start"});
+  toast(name?`Đang lọc bảng chi tiết theo nhà máy: ${name}`:"Đang hiển thị tất cả nhà máy");
+}
+
+function renderFactory(){
+  const map=new Map();
+  FACTORIES.forEach(nm=>map.set(normFac(nm),{name:nm,rows:[]}));
+  R.forEach(r=>{
+    const raw=(r.factory||"").trim();
+    if(!raw)return;
+    const k=normFac(raw);
+    if(!map.has(k))map.set(k,{name:raw,rows:[]});
+    map.get(k).rows.push(r);
+  });
+
+  let stats=[...map.values()].map(g=>{
+    const rs=g.rows;
+    const n=rs.reduce((s,r)=>s+r.n,0);
+    const cutN=rs.reduce((s,r)=>s+r.cut*r.n,0);
+    const rollN=rs.reduce((s,r)=>s+r.roll,0);
+    const paintN=rs.reduce((s,r)=>s+r.paint,0);
+    const shipN=rs.reduce((s,r)=>s+r.ship,0);
+    const pCut=n?cutN/n*100:0;
+    const pRoll=n?rollN/n*100:0;
+    const pPaint=n?paintN/n*100:0;
+    const pShip=n?shipN/n*100:0;
+    const avg=n?(pCut+pRoll+pPaint+pShip)/4:0;
+    const share=tot?n/tot*100:0;
+
+    let late=0,due=0,overlap=0;
+    rs.forEach(r=>{
+      if(r.s1&&T(r.s1)<T(dd)&&r.ship<r.n)late++;
+      else if(r.s0&&T(r.s0)<=T(dd)&&r.ship===0)due++;
+      if(r.s1&&r.i0&&r.s1>r.i0)overlap++;
+    });
+    const wCnt=late+due+overlap;
+    const dates=rs.map(r=>r.s1).filter(Boolean).sort();
+    const nextDue=rs.filter(r=>r.ship<r.n&&r.s1).map(r=>r.s1).sort()[0]||dates[dates.length-1]||"";
+
+    let status="Đang gia công",sCls="info",cardCls="st-run";
+    if(!rs.length){status="Chưa giao hạng mục";sCls="z";cardCls="st-z";}
+    else if(n>0&&shipN>=n){status="Hoàn thành xuất hàng";sCls="";cardCls="st-ok";}
+    else if(late>0){status=`Trễ hạn (${late} HM)`;sCls="r";cardCls="st-r";}
+    else if(due>0){status=`Đến hạn, chưa xuất (${due})`;sCls="w";cardCls="st-w";}
+    else if(overlap>0){status="Cần theo sát lịch xuất";sCls="w";cardCls="st-w";}
+    else if(rollN===0&&paintN===0&&shipN===0&&pCut>0){status="Đang cắt phôi";sCls="w";cardCls="st-w";}
+
+    return{name:g.name,cnt:rs.length,n,cutN,rollN,paintN,shipN,pCut,pRoll,pPaint,pShip,avg,share,late,due,overlap,wCnt,nextDue,status,sCls,cardCls};
+  });
+
+  if(facSort==="vol")stats.sort((a,b)=>b.n-a.n);
+  else if(facSort==="prog")stats.sort((a,b)=>b.avg-a.avg||b.n-a.n);
+
+  // 1. Trải dài 5 biểu đồ tròn 3D theo từng công đoạn (tính đúng theo tổng số lượng dự án)
+  const chartsEl=$("#facCharts");
+  if(chartsEl){
+    chartsEl.innerHTML=buildAllPies3D(stats);
+  }
+
+  // 2. Thẻ đánh giá chi tiết từng nhà máy
+  const cardsEl=$("#facCards");
+  if(cardsEl){
+    cardsEl.innerHTML=stats.map(s=>`
+      <div class="fc ${s.cardCls}" data-fac="${s.name}" title="Bấm để lọc bảng chi tiết theo ${s.name}">
+        <div class="fc-hd">
+          <h5>${s.name}</h5>
+          <span class="bd ${s.sCls}">${s.status}</span>
+        </div>
+        <div class="fc-meta">
+          <div><small>Số lượng</small><b>${f(s.n)}</b></div>
+          <div><small>Tiến độ gia công</small><b>${f(s.avg)}%</b></div>
+        </div>
+        <div class="fc-steps">
+          <div class="fc-st"><div class="fc-st-l"><span>Cắt</span><b>${f(s.pCut)}%</b></div>${bar(s.pCut,"var(--cut)")}</div>
+          <div class="fc-st"><div class="fc-st-l"><span>Ráp / hàn</span><b>${f(s.rollN)}/${f(s.n)} (${f(s.pRoll)}%)</b></div>${bar(s.pRoll,"var(--roll)")}</div>
+          <div class="fc-st"><div class="fc-st-l"><span>Sơn / mạ</span><b>${f(s.paintN)}/${f(s.n)} (${f(s.pPaint)}%)</b></div>${bar(s.pPaint,"var(--paint)")}</div>
+          <div class="fc-st"><div class="fc-st-l"><span>Xuất hàng</span><b>${f(s.shipN)}/${f(s.n)} (${f(s.pShip)}%)</b></div>${bar(s.pShip,"var(--ship)")}</div>
+        </div>
+        <div class="fc-ft">
+          <span>${s.nextDue?`Hạn xuất: <b>${dmy(s.nextDue)}</b>`:"Chưa có kế hoạch"}</span>
+          <span class="fc-act">Xem chi tiết ↗</span>
+        </div>
+      </div>`).join("");
+  }
+
+  // 3. Bảng tổng hợp đánh giá theo nhà máy
+  const ftb=$("#facTb");
+  if(ftb){
+    const tN=stats.reduce((a,s)=>a+s.n,0);
+    const tCut=stats.reduce((a,s)=>a+s.cutN,0);
+    const tRoll=stats.reduce((a,s)=>a+s.rollN,0);
+    const tPaint=stats.reduce((a,s)=>a+s.paintN,0);
+    const tShip=stats.reduce((a,s)=>a+s.shipN,0);
+    const tPCut=tN?tCut/tN*100:0,tPRoll=tN?tRoll/tN*100:0,tPPaint=tN?tPaint/tN*100:0,tPShip=tN?tShip/tN*100:0;
+    const tAvg=tN?(tPCut+tPRoll+tPPaint+tPShip)/4:0;
+    const tWarn=stats.reduce((a,s)=>a+s.wCnt,0);
+
+    ftb.innerHTML=`<thead><tr>
+      <th>STT</th><th>Nhà máy</th><th>Số HM</th><th>Tổng SL (Tỷ trọng)</th>
+      <th>Cắt</th><th>Ráp / hàn</th><th>Sơn / mạ</th><th>Xuất hàng</th>
+      <th>Tiến độ gia công</th><th>Hạn xuất gần nhất</th><th>Cảnh báo</th><th>Đánh giá chung</th>
+    </tr></thead><tbody>`+
+    stats.map((s,i)=>`<tr data-fac="${s.name}" title="Bấm để lọc bảng chi tiết theo ${s.name}">
+      <td class="c">${i+1}</td>
+      <td class="fnm">${s.name}</td>
+      <td class="c">${s.cnt}</td>
+      <td class="c"><b>${f(s.n)}</b> <small style="color:var(--mute)">(${f(s.share)}%)</small></td>
+      <td class="c"><div class="v ${s.pCut>=100?"ok":s.pCut===0?"z":""}">${f(s.pCut)}%</div>${bar(s.pCut,"var(--cut)")}</td>
+      <td class="c"><div class="v ${s.rollN>=s.n&&s.n>0?"ok":s.rollN===0?"z":""}">${f(s.rollN)}<small>/${f(s.n)}</small></div>${bar(s.pRoll,"var(--roll)")}</td>
+      <td class="c"><div class="v ${s.paintN>=s.n&&s.n>0?"ok":s.paintN===0?"z":""}">${f(s.paintN)}<small>/${f(s.n)}</small></div>${bar(s.pPaint,"var(--paint)")}</td>
+      <td class="c"><div class="v ${s.shipN>=s.n&&s.n>0?"ok":s.shipN===0?"z":""}">${f(s.shipN)}<small>/${f(s.n)}</small></div>${bar(s.pShip,"var(--ship)")}</td>
+      <td class="c"><b>${f(s.avg)}%</b></td>
+      <td class="c dt">${s.nextDue?dmy(s.nextDue):"–"}</td>
+      <td class="c">${s.wCnt?`<span class="bd ${s.late?"r":"w"}">${s.wCnt} mục</span>`:`<span class="bd">Ổn định</span>`}</td>
+      <td class="c"><span class="bd ${s.sCls}">${s.status}</span></td>
+    </tr>`).join("")+
+    `</tbody><tfoot><tr>
+      <td colspan="2">TỔNG CỘNG (${stats.length} NHÀ MÁY)</td>
+      <td>${R.length}</td>
+      <td>${f(tN)} (100%)</td>
+      <td>${f(tPCut)}%</td>
+      <td>${f(tRoll)} (${f(tPRoll)}%)</td>
+      <td>${f(tPaint)} (${f(tPPaint)}%)</td>
+      <td>${f(tShip)} (${f(tPShip)}%)</td>
+      <td>${f(tAvg)}%</td>
+      <td>–</td>
+      <td>${tWarn} mục</td>
+      <td>–</td>
+    </tr></tfoot>`;
+  }
+}
+
+document.addEventListener("click",e=>{
+  const sb=e.target.closest("[data-fs]");
+  if(sb){
+    facSort=sb.dataset.fs;
+    document.querySelectorAll("[data-fs]").forEach(x=>x.classList.toggle("on",x===sb));
+    renderFactory();
+    return;
+  }
+  const fc=e.target.closest("[data-fac]");
+  if(fc&&fc.closest("#blk-factory")){
+    focusFactory(fc.dataset.fac);
+  }
+});
 
 function table(){
   const q=$("#q").value.trim().toLowerCase();
@@ -1054,7 +1744,8 @@ document.addEventListener("click",e=>{
   const safe=o=>JSON.stringify(o).replace(/<\//g,"<\/");
   function build(){
     const c=document.documentElement.cloneNode(true);
-    ["#bsub","#pipe","#al","#clk","#cmroot","#tcnt"].forEach(s=>{const e=c.querySelector(s);if(e)e.innerHTML=""});
+    ["#bsub","#pipe","#al","#clk","#cmroot","#tcnt","#facCharts","#facCards","#facTb"].forEach(s=>{const e=c.querySelector(s);if(e)e.innerHTML=""});
+    c.querySelectorAll("[data-fs]").forEach(b=>b.classList.toggle("on",b.dataset.fs==="default"));
     const vc=c.querySelector("#vcnt");if(vc)vc.textContent="–";
     const ff=c.querySelector("#facFlt");if(ff)ff.innerHTML='<option value="">Tất cả nhà máy</option>';
     const tb=c.querySelector("#tb");if(tb){tb.innerHTML="";tb.removeAttribute("class")}
